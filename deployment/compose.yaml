@@ -1,0 +1,56 @@
+name: virtualmart
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: virtualmart_db
+      MYSQL_USER: mart_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ../database:/catalog:ro
+      - ./docker/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL","MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=tcp -h127.0.0.1 -umart_app virtualmart_db -e 'SELECT id FROM order_events LIMIT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  api:
+    build: ../backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/virtualmart_db?sslMode=REQUIRED&connectionTimeZone=UTC
+      DB_USERNAME: mart_app
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      VM_ADMIN_SETUP_KEY: ${VM_ADMIN_SETUP_KEY:-}
+      FRONTEND_ORIGINS: https://${VM_DOMAIN:?Set VM_DOMAIN}
+      VM_MAIL_FROM: ${VM_MAIL_FROM:-}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_CONNECTIONTIMEOUT: "5000"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_TIMEOUT: "5000"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_WRITETIMEOUT: "5000"
+  web:
+    build: ../frontend
+    depends_on: [api]
+    restart: unless-stopped
+    ports: ["80:80","443:443"]
+    environment:
+      VM_DOMAIN: ${VM_DOMAIN:?Set VM_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+volumes:
+  dbdata:
+  certificates:

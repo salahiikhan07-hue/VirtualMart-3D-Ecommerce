@@ -1,0 +1,109 @@
+.vmDetail {
+  width: min(420px, 94vw);
+  max-height: 94dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 22px;
+  padding: 20px;
+  color: #103b30;
+  background: #fffdf8;
+  touch-action: pan-y;
+}
+.vmDetail::backdrop {
+  background: #082f28ac;
+  backdrop-filter: blur(3px);
+}
+.packTop,
+.packTurn,
+.packQty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.vmDetail button {
+  background: #e3f1e8;
+  box-shadow: none;
+  padding: 10px 14px;
+}
+.vmDetail button:disabled,
+.qty button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.packPreview {
+  height: clamp(155px, 30dvh, 290px);
+  background: radial-gradient(#fff, #edeadd);
+  border-radius: 16px;
+  margin-top: 12px;
+  touch-action: none;
+}
+.packTurn {
+  font-size: 13px;
+  justify-content: center;
+  margin: 6px 0;
+}
+.packTurn button {
+  font-size: 21px;
+  padding: 4px 12px;
+}
+.vmDetail h2 {
+  font-size: 26px;
+  margin: 6px 0;
+}
+.vmDetail p {
+  margin: 10px 0;
+  font-size: 15px;
+}
+.packQty {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.packQty input {
+  width: 58px;
+  font: inherit;
+  text-align: center;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #becfc3;
+}
+.packQty button:last-child {
+  margin-left: auto;
+}
+.vmDetail .packAdd {
+  width: 100%;
+  background: #006748;
+  color: white;
+  justify-content: center;
+  margin-top: 15px;
+  padding: 14px;
+}
+.vmTarget {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 31%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 3px;
+  text-align: center;
+  background: #083e32ef;
+  padding: 10px 16px;
+  color: white;
+  border-radius: 14px;
+  max-width: 82vw;
+  width: max-content;
+  font-size: 14px;
+}
+.vmTarget small {
+  color: #dbf5df;
+}
+@media (max-width: 600px) {
+  .vmTarget {
+    top: 34%;
+    font-size: 12px;
+  }
+  .vmDetail {
+    padding: 15px;
+  }
+}

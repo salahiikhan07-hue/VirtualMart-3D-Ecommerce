@@ -1,0 +1,67 @@
+.buyer,
+.vmInvoice {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.payChoice,
+.vmInvoice {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #bad7ca;
+  border-radius: 16px;
+  background: white;
+  color: #163d32;
+}
+.payChoice legend {
+  font-weight: 700;
+}
+.payChoice label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.6rem 0;
+  cursor: pointer;
+}
+.payChoice input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #006748;
+}
+.payChoice select {
+  padding: 0.45rem;
+  border-radius: 8px;
+}
+.vmInvoice table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.vmInvoice :is(th, td) {
+  border-bottom: 1px solid #c9ded3;
+  padding: 0.6rem 0.2rem;
+}
+.vmInvoice :is(th, td):last-child {
+  text-align: right;
+}
+.vmInvoice button {
+  display: block;
+  margin-top: 1rem;
+}
+@media print {
+  body:has(.vmInvoice) *:not(:has(.vmInvoice), .vmInvoice, .vmInvoice *),
+  .vmInvoice button {
+    display: none !important;
+  }
+  body *:has(.vmInvoice) {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  .vmInvoice tr {
+    break-inside: avoid;
+  }
+}

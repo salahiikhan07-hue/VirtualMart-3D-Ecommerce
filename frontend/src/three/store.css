@@ -1,0 +1,342 @@
+.vm,
+.vmLoading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #faf7ef;
+  user-select: none;
+  touch-action: none;
+}
+.vmLoading {
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  color: #06533f;
+  font-weight: bold;
+}
+.vm canvas {
+  cursor: grab;
+  touch-action: none;
+}
+.vm canvas:active {
+  cursor: grabbing;
+}
+.vmTop,
+.vmPad,
+.vmPrompt,
+.vmMap {
+  position: absolute;
+}
+.vmTop {
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.vm a,
+.vm button,
+.vmPrompt span {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 24px;
+  background: #fffdf6;
+  color: #084937;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 16px #1223;
+  pointer-events: auto;
+  touch-action: none;
+}
+.vmMap {
+  right: 16px;
+  top: 76px;
+  width: clamp(100px, 14vw, 175px);
+  background: #fffdf6ef;
+  border-radius: 15px;
+  pointer-events: none;
+}
+.vmPrompt,
+.vmPad {
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.vmTop {
+  gap: 10px;
+  justify-content: flex-start;
+}
+.vmTop a:last-child {
+  margin-left: auto;
+}
+.vmAim,
+.vmNotice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  pointer-events: none;
+}
+.vmAim {
+  font: bold 25px monospace;
+  text-shadow:
+    0 0 3px #000,
+    0 0 5px #000;
+}
+.vmNotice:not(:empty) {
+  top: 22%;
+  padding: 10px 18px;
+  background: #062f29ed;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+.vmPrompt {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.vmPrompt button,
+.vm button:active {
+  background: #006748;
+  color: white;
+}
+.vmPrompt span {
+  background: #142d24dc;
+  color: white;
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.vmStick,
+.vm .vmUse {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 800px) {
+  .vmTop {
+    left: 7px;
+    right: 7px;
+    gap: 4px;
+  }
+  .vmTop a {
+    padding: 10px 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .vm .vmLock,
+  .vmPrompt span {
+    display: none;
+  }
+  .vmMap {
+    width: 90px;
+    top: 64px;
+  }
+  .vmStick,
+  .vm .vmUse {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 16px;
+    border-radius: 50%;
+    background: #073f34ce;
+    color: white;
+    touch-action: none;
+  }
+  .vmStick {
+    width: 112px;
+    height: 112px;
+    left: 16px;
+    border: 2px solid #fff9;
+  }
+  .vmStick i {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: white;
+    pointer-events: none;
+  }
+  .vm .vmUse {
+    width: 84px;
+    height: 84px;
+    right: 16px;
+    bottom: 26px;
+  }
+  .vmPrompt {
+    bottom: 138px;
+  }
+}
+@media (max-height: 500px) {
+  .vmPrompt {
+    bottom: 14px;
+  }
+  .vmMap {
+    width: 68px;
+  }
+  .vmPrompt button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .vmTop svg {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .vm .vmView {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    font-size: 12px;
+    padding: 9px;
+  }
+}
+.vmPicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 24px;
+  background: #fffdf6;
+  color: #074b39;
+  box-shadow: 0 5px 24px #102b2440;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: 94vw;
+}
+.vmPicker select {
+  padding: 10px 6px;
+  max-width: 100%;
+  border: 1px solid #b1ccbf;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: white;
+}
+.vmPicker small {
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 540px), (max-height: 500px) {
+  .vmPicker {
+    width: min(275px, 92vw);
+  }
+  .vmPicker button,
+  .vmPicker select {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.vmReceipt {
+  width: min(420px, 92vw);
+  max-height: 85dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  border: none;
+  border-radius: 22px;
+  background: #fffdf6;
+  color: #15372b;
+  padding: 26px;
+}
+.vmReceipt::backdrop {
+  background: #08261eb8;
+}
+.vmReceipt h2 {
+  font-size: 26px;
+  margin: 6px 0 20px;
+}
+.vmReceipt div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #cedbd5;
+  padding: 14px 0;
+}
+.vmReceipt button,
+.vmReceipt a {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
+.vmReceipt button {
+  background: #006748;
+  color: white;
+}
+.vmTop .vmBasket {
+  margin-left: auto;
+  background: #005943;
+  color: white;
+}
+.vmReceipt div {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.basketEdit {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+}
+.vmReceipt .basketEdit button {
+  width: auto;
+  margin: 0;
+  min-width: 40px;
+  padding: 10px;
+  justify-content: center;
+}
+.vmReceipt .basketEdit button:last-child {
+  margin-left: auto;
+  background: #fcece6;
+  color: #873e24;
+}
+@media (max-width: 920px) {
+  .vmBasket span {
+    display: none;
+  }
+  .vmTop .vmBasket {
+    padding: 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .vmTop .vmBasket {
+    padding: 8px 5px;
+  }
+}
+
+.vmEquipment {
+  position: absolute;
+  left: 16px;
+  top: 76px;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.vmEquipment button {
+  background: #fffdf6ed;
+  font-size: 13px;
+  padding: 10px 15px;
+}
+.vmEquipment [aria-pressed="true"],
+.vmEquipment [aria-expanded="true"] {
+  background: #006748;
+  color: white;
+}
+@media (max-width: 800px) {
+  .vmEquipment {
+    left: 7px;
+    top: 60px;
+    gap: 5px;
+  }
+  .vmEquipment button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}

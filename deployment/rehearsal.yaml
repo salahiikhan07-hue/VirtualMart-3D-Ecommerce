@@ -1,0 +1,17 @@
+services:
+  db:
+    restart: "no"
+  api:
+    restart: "no"
+    environment:
+      FRONTEND_ORIGINS: http://127.0.0.1:5199
+      VM_MAIL_FROM: ""
+      SPRING_MAIL_HOST: ""
+      SPRING_MAIL_USERNAME: ""
+      SPRING_MAIL_PASSWORD: ""
+      VM_ADMIN_SETUP_KEY: ""
+  web:
+    restart: "no"
+    ports: !override ["127.0.0.1:5199:80"]
+    environment:
+      VM_DOMAIN: ":80"

@@ -1,0 +1,328 @@
+.ad {
+  --ink: #103e34;
+  --soft: #e3f4ea;
+  min-height: 100vh;
+  background: #f4f7f4;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.adShell {
+  display: grid;
+  grid-template-columns: 242px minmax(0, 1fr);
+}
+.ad aside {
+  background: #073e32;
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ad aside h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 24px;
+  color: white;
+  margin: 0;
+}
+.ad aside small {
+  color: #a7cbbd;
+  letter-spacing: 0.15em;
+  margin-bottom: 14px;
+}
+.ad button,
+.ad a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 11px;
+  color: var(--ink);
+  background: var(--soft);
+  padding: 10px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ad aside :is(button, a) {
+  width: 100%;
+  background: none;
+  color: #eaf6ed;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 2px 0;
+}
+.ad aside a {
+  margin-top: 26px;
+}
+.ad aside button[aria-pressed="true"],
+.ad aside button:hover,
+.ad aside a:hover {
+  background: #c5f4ce;
+  color: #063b2a;
+}
+.ad button:hover {
+  filter: brightness(0.95);
+}
+.ad button:disabled {
+  opacity: 0.5;
+}
+.ad .primary {
+  background: #006748;
+  color: white;
+}
+.adBody {
+  padding: clamp(18px, 3.4vw, 56px);
+  min-width: 0;
+  max-width: 1650px;
+  width: 100%;
+  margin: auto;
+  margin-top: 0;
+}
+.ad h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.ad h2 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  margin: 24px 0 14px;
+}
+.adHeading,
+.adActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.adHeading {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.adActions {
+  justify-content: flex-end;
+}
+.adStats,
+.adCharts,
+.adFields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.adStats button,
+.adCard,
+.adTable,
+.ad dialog {
+  border: 1px solid #dce8df;
+  background: white;
+  box-shadow: 0 6px 22px #17382b05;
+  border-radius: 18px;
+  padding: 22px;
+  min-width: 0;
+}
+.adStats button {
+  text-align: left;
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.adStats svg {
+  float: right;
+}
+.adStats button:first-child {
+  background: #005942;
+  color: white;
+}
+.adStats strong {
+  display: block;
+  font-size: clamp(23px, 2vw, 34px);
+  margin-top: 14px;
+  letter-spacing: -0.04em;
+}
+.ad p {
+  font-size: 14px;
+  color: #526b61;
+  margin: 14px 0;
+}
+.ad [role="alert"] {
+  color: #a3381b;
+  background: #fff1e7;
+  padding: 12px;
+}
+.adCharts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.adCard h2,
+.ad dialog h2 {
+  margin-top: 0;
+}
+.adBar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin: 14px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.adBar > div {
+  grid-column: 1/-1;
+  background: #eaf1ec;
+  height: 9px;
+  border-radius: 8px;
+}
+.adBar > div div {
+  background: #008362;
+  border-radius: 8px;
+  height: 100%;
+}
+.adCharts section:nth-child(2) .adBar div div {
+  background: #cf8b34;
+}
+.adTable {
+  overflow: auto;
+  padding: 0;
+  max-height: 76vh;
+}
+.adTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+.adTable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #e5eee7;
+  white-space: nowrap;
+}
+.adTable :is(th, td),
+.adTable > p {
+  padding: 15px 17px;
+  border-bottom: 1px solid #edf1ee;
+}
+.adTable td {
+  min-width: 85px;
+  max-width: 315px;
+  overflow-wrap: anywhere;
+}
+.adTable summary {
+  min-width: 190px;
+  cursor: pointer;
+}
+.adTable tr:hover {
+  background: #fbfcf8;
+}
+.ad label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.ad :is(input, select) {
+  font: inherit;
+  color: inherit;
+  padding: 11px;
+  border: 1px solid #c9dacf;
+  border-radius: 9px;
+  min-width: 0;
+  max-width: 100%;
+  background: white;
+}
+.ad input[type="checkbox"] {
+  height: 22px;
+  justify-self: start;
+  accent-color: #006748;
+}
+.ad dialog {
+  margin: auto;
+  width: min(610px, 94vw);
+  max-height: 90dvh;
+  color: var(--ink);
+}
+.ad dialog::backdrop {
+  background: #06261dc2;
+}
+.adFields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 22px;
+}
+.adLogin {
+  display: grid;
+  place-items: center;
+}
+.adLogin form {
+  display: grid;
+  gap: 20px;
+  width: min(92vw, 420px);
+  padding: 32px;
+}
+@media (max-width: 1120px) {
+  .adStats,
+  .adCharts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .adShell {
+    display: block;
+  }
+  .ad aside {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    padding: 14px;
+    gap: 6px;
+  }
+  .ad aside div {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    overflow: auto;
+    gap: 6px;
+  }
+  .ad aside small {
+    display: none;
+  }
+  .ad aside a,
+  .ad aside button {
+    margin: 0;
+    padding: 9px;
+    font-size: 13px;
+  }
+  .ad aside h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 580px) {
+  .adCharts,
+  .adFields {
+    grid-template-columns: 1fr;
+  }
+  .adStats button {
+    padding: 12px;
+  }
+  .adStats svg,
+  .ad aside h2 svg {
+    display: none;
+  }
+  .adHeading input {
+    width: 100%;
+  }
+  .adStats {
+    gap: 8px;
+  }
+  .ad aside :is(a, button) {
+    padding: 8px;
+  }
+  .ad aside h2 {
+    font-size: 16px;
+  }
+}

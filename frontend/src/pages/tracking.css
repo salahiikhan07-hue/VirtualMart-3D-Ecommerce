@@ -1,0 +1,104 @@
+.account .panel button.trackToggle {
+  background: #006747;
+  color: white;
+  border-radius: 24px;
+  padding: 10px 19px;
+  align-self: flex-start;
+  justify-self: start;
+}
+.orderTrack {
+  background: white;
+  border: 1px solid #d2e5d8;
+  border-radius: 18px;
+  padding: clamp(12px, 3vw, 24px);
+  overflow-wrap: anywhere;
+}
+.orderTrack header,
+.orderTrack footer {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  color: #124739;
+  padding: 0;
+  margin: 0;
+  height: auto;
+}
+.orderTrack footer {
+  align-items: start;
+  flex-direction: column;
+  border-top: 1px solid #d2e5d8;
+  margin-top: 14px;
+  padding-top: 14px;
+  gap: 6px;
+}
+.orderTrack small {
+  color: #50645f;
+  font-size: 13px;
+}
+.orderTrack ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.orderTrack li {
+  text-align: center;
+  font-size: 13px;
+  color: #536460;
+  position: relative;
+}
+.orderTrack li span {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eef2f1;
+  position: relative;
+  z-index: 1;
+}
+.orderTrack li + li:before {
+  content: "";
+  position: absolute;
+  right: 50%;
+  width: 100%;
+  top: 16px;
+  height: 2px;
+  background: #dde7e0;
+}
+.orderTrack .reached {
+  color: #006747;
+  font-weight: 700;
+}
+.orderTrack .reached span,
+.orderTrack .reached:before {
+  background: #006747;
+  color: white;
+}
+.orderTrack [aria-current] span {
+  box-shadow: 0 0 0 5px #d9f4e5;
+}
+@media (max-width: 540px) {
+  .orderTrack ol {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .orderTrack li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .orderTrack li span {
+    margin: 0;
+  }
+  .orderTrack li + li:before {
+    left: 16px;
+    top: -14px;
+    width: 2px;
+    height: 14px;
+  }
+}

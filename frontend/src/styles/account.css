@@ -1,0 +1,85 @@
+.account {
+  width: min(92%, 560px);
+  margin: 44px auto;
+}
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 30px);
+  background: #faf8ef;
+  border: 1px solid #e1e7df;
+  border-radius: 20px;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.panel form,
+.panel label,
+.address {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.panel input:not([type="radio"]),
+.catalogSearch {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #bccfc5;
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  color: #14382d;
+  background: white;
+}
+.panel label {
+  font-size: 14px;
+  font-weight: 650;
+}
+.address label {
+  display: flex;
+  align-items: center;
+}
+.panel p {
+  margin: 0;
+  display: block;
+}
+.panel button:not(.btn),
+.panel a {
+  color: #006748;
+  font-weight: 650;
+}
+.panel button:disabled,
+.cartSummary button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.panel [role="alert"],
+.account [role="alert"] {
+  color: #903627;
+}
+.cartSummary .panel {
+  padding: 14px;
+  background: white;
+}
+.catalogSearch {
+  margin-bottom: 18px;
+  max-width: 480px;
+}
+.apiWarning {
+  position: fixed;
+  z-index: 30;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #123d33;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 16px;
+}
+.apiWarning button {
+  text-decoration: underline;
+}
+.login {
+  max-width: 115px;
+  overflow: hidden;
+}

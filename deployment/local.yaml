@@ -1,0 +1,12 @@
+services:
+  api:
+    environment:
+      FRONTEND_ORIGINS: http://127.0.0.1:5188
+      VM_MAIL_FROM: ""
+      SPRING_MAIL_HOST: ""
+      SPRING_MAIL_USERNAME: ""
+      SPRING_MAIL_PASSWORD: ""
+  web:
+    ports: !override ["127.0.0.1:5188:80"]
+    environment:
+      VM_DOMAIN: ":80"
