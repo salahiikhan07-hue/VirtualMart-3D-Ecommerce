@@ -12,6 +12,10 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: 1
+      max-lifetime: 900000
+      connection-timeout: 20000
       connection-init-sql: "SET time_zone = '+00:00'"
   jackson:
     deserialization:

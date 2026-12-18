@@ -7,4 +7,4 @@ FROM eclipse-temurin:21-jre
 WORKDIR /srv
 COPY --from=build /src/target/virtualmart-api.jar app.jar
 USER 10001
-ENTRYPOINT ["java","-jar","app.jar"]
+ENTRYPOINT ["java","-XX:MaxRAMPercentage=50.0","-XX:ActiveProcessorCount=2","-Xss512k","-jar","app.jar"]

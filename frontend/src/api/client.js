@@ -1,7 +1,7 @@
 import axios from "axios";
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || "/api",
-  timeout: 12000,
+  timeout: import.meta.env.PROD ? 90000 : 12000,
 });
 export const token = () => sessionStorage.getItem("vm-token");
 export function logout(expired = false) {

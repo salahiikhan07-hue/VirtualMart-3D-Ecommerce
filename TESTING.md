@@ -113,3 +113,16 @@ The updated isolated run passed 17 Playwright tests and 45 API operations. See b
 - store-life.spec.js pushed a trolley down the aisle, switched camera and carrier modes, closed and reopened F3, added a product and checked the retained quantity. The initial avatar view obscured the trolley. A shoulder offset improved visibility in the final [Chrome preview](docs/trolley-view.png).
 - fridges.spec.js checked the four labels, selected a product at each refrigerator and verified the back-wall collision limit. The UI test checks door controls, not pixel-perfect panel travel.
 - Shoppers were visible in Chrome screenshots. Their individual routes and player avoidance were not independently asserted. A three-second walking sample measured 55.61 WebGL draw intervals per second with p95 frame interval 22.7 ms and marker readiness 2,850 ms. The earlier sample was about 60 intervals per second. Single local samples cannot isolate the cause of the difference.
+## 2026-12-19 | Existing TiDB Starter, local application
+
+| Check | Expected | Observed | Result |
+| --- | --- | --- | --- |
+| Production builds | Successful Java 21 Maven verify and Vite build | Both exited successfully. Vite warned about large chunks | Pass |
+| Dedicated login and verified TLS | Authenticated read using hostname verification | MySQL client and Java Connector/J read the catalog and product_stock | Pass |
+| Schema and locks | 22 tables, one view, 27 foreign keys, product and mail queue locking queries accepted | Counts match. SELECT FOR UPDATE followed by rollback succeeded | Pass |
+| Catalog and inventory | Seed data intact | 12 categories, 88 products, 88 placements, 16 aisles, 16 shelves, 1094 units, zero negative balances | Pass |
+| Guest Chrome | Render images, pick an item, retain in basket, open mobile menu | Images decoded, collected basket, added Green apples in 3D, found in cart, width 390px without overflow. No captured page exceptions or HTTP errors | Pass |
+
+To repeat the guest check, run a local backend on 127.0.0.1 port 18089 with VM_MAIL_ENABLED=false. Build frontend with VITE_API_BASE_URL=/api, then run node cloud-read-check.mjs from frontend with Chrome installed and port 5197 free. The test assumes the original seed catalog and blocks non-GET API calls. It uses software WebGL and does not benchmark GPU performance.
+
+Pending on deployed hosts: HTTPS, CORS, JWT, admin provisioning, checkout, concurrent writes, stock deduction, order tracking, driver assignment and delivery verification. Earlier isolated runs do not establish these results on TiDB.

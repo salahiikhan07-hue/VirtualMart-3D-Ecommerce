@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @EnableScheduling
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name="vm.mail.enabled",havingValue="true",matchIfMissing=true)
 public class ConfirmationMail {
     private final JdbcTemplate db;
     private final ObjectProvider<JavaMailSender> mail;
@@ -21,12 +22,12 @@ public class ConfirmationMail {
     }
 
     // Commit the order first. A mail outage must never roll back checkout.
-    @Scheduled(fixedDelay=2000,initialDelay=3000)
+    @Scheduled(fixedDelayString="${VM_MAIL_INTERVAL_MS:2000}",initialDelay=3000)
     @Transactional
     public void sendNext(){
         var queue=db.queryForList("""
             SELECT id,order_id,retries FROM order_events WHERE mail_state='QUEUED'
-            AND retry_at<=UTC_TIMESTAMP(6) ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED
+            AND retry_at<=UTC_TIMESTAMP(6) ORDER BY id LIMIT 1 FOR UPDATE
             """);
         if(queue.isEmpty())return;
         var event=queue.getFirst();

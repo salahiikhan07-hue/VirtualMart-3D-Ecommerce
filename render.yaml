@@ -3,12 +3,17 @@ services:
   - type: web
     name: virtualmart-api
     runtime: docker
+    region: frankfurt
+    plan: free
+    branch: main
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .
     autoDeployTrigger: "off"
     healthCheckPath: /api/categories
     envVars:
+      - key: VM_MAIL_INTERVAL_MS
+        value: "30000"
       - key: SERVER_PORT
         value: "10000"
       - key: DB_URL
