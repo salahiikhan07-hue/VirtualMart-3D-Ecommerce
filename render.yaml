@@ -17,7 +17,7 @@ services:
       - key: SERVER_PORT
         value: "10000"
       - key: DB_URL
-        sync: false
+        value: "jdbc:mysql://gateway01.eu-central-1.prod.aws.tidbcloud.com:4000/virtualmart_db?sslMode=VERIFY_IDENTITY&connectionTimeZone=UTC"
       - key: DB_USERNAME
         sync: false
       - key: DB_PASSWORD
